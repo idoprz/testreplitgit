@@ -1,141 +1,208 @@
-# Budget Management Application
+# Budget Management App
+
+A modern, full-featured budget management application for tracking income, expenses, and managing budgets with beautiful visualizations.
 
 ## Overview
 
-A modern budget management web application for tracking income, expenses, and financial goals. Built with React, Express, and designed with a clean, data-focused interface inspired by Linear and modern fintech dashboards. The application enables users to manage transactions, set budget limits, and visualize spending patterns through interactive charts and dashboards.
+This is a web-based budget management tool that helps users track their finances, visualize spending patterns, and manage budget limits across different categories. Built with React, Express, and TypeScript.
+
+## Features
+
+### Core Functionality
+- **Dashboard**: Overview with summary cards showing total income, expenses, balance, and budget utilization
+- **Transaction Management**: Full CRUD operations for income and expense transactions
+- **Budget Tracking**: Set monthly/yearly budget limits by category with visual progress indicators
+- **Data Visualization**: 
+  - Spending by category (pie chart)
+  - Income vs expenses trends (line chart)
+- **Filtering & Search**: Filter transactions by type, category, and search by description
+- **Dark Mode**: Full theme support with light/dark mode toggle
+- **Responsive Design**: Works beautifully on mobile, tablet, and desktop
+
+### Technical Features
+- Type-safe with TypeScript throughout
+- Form validation using Zod schemas
+- Real-time data updates with React Query
+- Beautiful UI components from shadcn/ui
+- In-memory storage with seed data for demo
+- RESTful API design
+- Comprehensive test coverage
+
+## Project Structure
+
+```
+├── client/                  # Frontend React application
+│   ├── src/
+│   │   ├── components/     # Reusable UI components
+│   │   │   ├── ui/        # shadcn UI primitives
+│   │   │   ├── app-sidebar.tsx
+│   │   │   ├── add-transaction-dialog.tsx
+│   │   │   ├── add-budget-dialog.tsx
+│   │   │   ├── spending-chart.tsx
+│   │   │   ├── trends-chart.tsx
+│   │   │   ├── recent-transactions.tsx
+│   │   │   ├── theme-provider.tsx
+│   │   │   └── theme-toggle.tsx
+│   │   ├── pages/         # Page components
+│   │   │   ├── dashboard.tsx
+│   │   │   ├── transactions.tsx
+│   │   │   └── budgets.tsx
+│   │   ├── lib/           # Utilities and configs
+│   │   ├── hooks/         # Custom React hooks
+│   │   ├── App.tsx        # Main app component with routing
+│   │   ├── index.css      # Global styles and theme
+│   │   └── main.tsx       # Entry point
+│   └── index.html
+├── server/                 # Backend Express server
+│   ├── storage.ts         # In-memory data storage
+│   ├── routes.ts          # API route definitions
+│   └── app.ts            # Express app setup
+├── shared/                # Shared types and schemas
+│   └── schema.ts         # Drizzle schemas and Zod validation
+└── design_guidelines.md  # Design system documentation
+```
+
+## Data Model
+
+### Transactions
+- `id`: Unique identifier
+- `type`: "income" or "expense"
+- `amount`: Decimal amount
+- `category`: Category name
+- `description`: Transaction description
+- `date`: Transaction date
+
+### Budgets
+- `id`: Unique identifier
+- `category`: Category name
+- `limit`: Budget limit amount
+- `period`: "monthly" or "yearly"
+
+### Predefined Categories
+**Expense Categories:**
+- Food & Dining
+- Transportation
+- Shopping
+- Entertainment
+- Bills & Utilities
+- Healthcare
+- Education
+- Other Expenses
+
+**Income Categories:**
+- Salary
+- Freelance
+- Investments
+- Gifts
+- Other Income
+
+## API Endpoints
+
+### Transactions
+- `GET /api/transactions` - Get all transactions
+- `GET /api/transactions/:id` - Get transaction by ID
+- `POST /api/transactions` - Create new transaction
+- `PUT /api/transactions/:id` - Update transaction
+- `DELETE /api/transactions/:id` - Delete transaction
+
+### Budgets
+- `GET /api/budgets` - Get all budgets with spending data
+- `GET /api/budgets/:id` - Get budget by ID
+- `POST /api/budgets` - Create new budget
+- `PUT /api/budgets/:id` - Update budget
+- `DELETE /api/budgets/:id` - Delete budget
+
+### Statistics
+- `GET /api/summary` - Get summary statistics (income, expenses, balance, budget utilization)
+- `GET /api/spending-by-category` - Get spending breakdown by category
+- `GET /api/monthly-trends` - Get 6 months of income/expense trends
+
+## Design System
+
+The app follows a clean, modern design inspired by Linear, Notion, and fintech dashboards:
+
+- **Typography**: Inter font family with clear hierarchy
+- **Colors**: Green primary theme with semantic colors for income/expense
+- **Spacing**: Consistent 4px, 8px, 16px, 24px scale
+- **Components**: shadcn/ui component library
+- **Layout**: Sidebar navigation with responsive design
+- **Charts**: Recharts for data visualization
+
+See `design_guidelines.md` for complete design specifications.
+
+## Technology Stack
+
+**Frontend:**
+- React 18 with TypeScript
+- Vite for build tooling
+- Wouter for routing
+- TanStack Query for data fetching
+- React Hook Form + Zod for forms
+- Recharts for charts
+- shadcn/ui + Tailwind CSS for UI
+- date-fns for date formatting
+
+**Backend:**
+- Express.js with TypeScript
+- Drizzle ORM (schema definition)
+- Zod for validation
+- In-memory storage (MemStorage)
+
+## Running the Project
+
+The project runs automatically via the "Start application" workflow which executes `npm run dev`. This starts:
+- Express server on port 5000 (backend)
+- Vite dev server (frontend)
+
+Both servers run concurrently and the app is accessible at the Replit webview URL.
+
+## Development Workflow
+
+1. **Schema First**: All data models defined in `shared/schema.ts`
+2. **Type Safety**: TypeScript ensures consistency between frontend and backend
+3. **Validation**: Zod schemas validate all API inputs
+4. **Testing**: E2E tests verify core user journeys
+5. **Hot Reload**: Vite provides instant updates during development
+
+## Seed Data
+
+The application includes sample data for demonstration:
+- 6 sample transactions (mix of income and expenses from November 2024)
+- 3 sample budgets (Food & Dining: $1000, Transportation: $300, Entertainment: $250)
+
+## Recent Changes
+
+### November 25, 2024
+- Initial MVP implementation
+- Complete frontend with all pages and components
+- Full backend API with CRUD operations
+- Data visualization with charts
+- Theme toggle with dark mode support
+- E2E test coverage (18 test steps passing)
+- Fixed chart color rendering (converted from CSS variables to hex values)
+- Added comprehensive data-testid attributes for testing
 
 ## User Preferences
 
-Preferred communication style: Simple, everyday language.
+- Clean, modern, data-focused design
+- Responsive layout for all devices
+- Beautiful empty states and loading indicators
+- Smooth transitions and interactions
 
-## System Architecture
+## Next Steps (Future Enhancements)
 
-### Frontend Architecture
+1. **Persistence**: Add PostgreSQL database for data persistence
+2. **Recurring Transactions**: Support for monthly bills and subscriptions
+3. **Reports**: Budget vs actual spending comparison reports
+4. **Export**: CSV/PDF export functionality
+5. **Alerts**: Budget warnings when approaching limits
+6. **Multi-currency**: Support for different currencies
+7. **Categories**: Custom category creation
+8. **Date Ranges**: Flexible date range filtering
 
-**Framework & Build System:**
-- React 18 with TypeScript for type-safe component development
-- Vite as the build tool and development server for fast HMR and optimized builds
-- Wouter for lightweight client-side routing (replacing React Router)
+## Notes
 
-**UI Component System:**
-- Shadcn/ui component library using Radix UI primitives
-- "New York" style variant with utility-focused design
-- Tailwind CSS for styling with custom design tokens
-- Custom theme system supporting light/dark modes via CSS variables
-
-**State Management:**
-- TanStack Query (React Query) for server state management and caching
-- React Hook Form with Zod for form validation
-- Local component state via React hooks
-
-**Data Visualization:**
-- Recharts library for charts and graphs
-- Pie charts for category spending distribution
-- Line charts for income vs. expense trends over time
-
-**Design System:**
-- Typography: Inter font family for UI, SF Mono for numerical data
-- Spacing based on Tailwind's 2/4/6/8 unit system
-- 12-column grid layout for responsive design
-- Color system using HSL values with CSS custom properties
-- Consistent border radius (lg: 9px, md: 6px, sm: 3px)
-
-### Backend Architecture
-
-**Server Framework:**
-- Express.js with TypeScript for the REST API
-- Development and production build configurations separated
-- Custom middleware for JSON parsing and request logging
-
-**API Design:**
-- RESTful endpoints for transactions and budgets
-- CRUD operations: GET, POST, PUT, DELETE
-- Validation using Zod schemas shared between client and server
-- Calculated endpoints for aggregated data (summary, spending by category, monthly trends)
-
-**Data Storage:**
-- In-memory storage implementation (MemStorage class) for development/demo
-- Interface-based storage abstraction (IStorage) allowing for database swapping
-- Drizzle ORM configured for PostgreSQL (ready for production database)
-- Schema definitions in shared folder for type safety across stack
-
-**Session Management:**
-- Express sessions with connect-pg-simple for PostgreSQL session store
-- Cookie-based session handling prepared in configuration
-
-### Data Models
-
-**Transactions:**
-- Type (income/expense)
-- Amount (decimal with 2 decimal places)
-- Category (string)
-- Description (text)
-- Date (timestamp)
-- UUID primary key
-
-**Budgets:**
-- Category (unique string)
-- Limit (decimal amount)
-- Period (monthly/yearly)
-- UUID primary key
-
-**Predefined Categories:**
-- Expense categories: Food & Dining, Transportation, Shopping, Entertainment, Bills & Utilities, Healthcare, Travel, Education, Personal, Other
-- Income categories: Salary, Freelance, Investments, Gifts, Other
-- Each category includes icon name and chart color mapping
-
-### Key Features
-
-**Dashboard:**
-- Summary cards showing total income, expenses, balance, and budget utilization
-- Spending by category pie chart
-- Income vs. expenses trend line chart
-- Recent transactions list with quick access
-
-**Transactions Management:**
-- Full CRUD operations for transactions
-- Search and filter by category/type
-- Transaction type toggle (income/expense)
-- Date picker for transaction dates
-- Category selection from predefined lists
-
-**Budget Management:**
-- Set spending limits per category
-- Visual progress indicators showing budget utilization
-- Warning states for approaching/exceeded budgets
-- Monthly and yearly budget periods
-
-## External Dependencies
-
-**Database:**
-- PostgreSQL configured via Drizzle ORM
-- Connection via Neon serverless driver (@neondatabase/serverless)
-- Environment variable DATABASE_URL for connection string
-- Drizzle Kit for schema migrations
-
-**UI Component Libraries:**
-- Radix UI primitives for accessible, unstyled components
-- Embla Carousel for carousel functionality
-- Lucide React for icon system
-- cmdk for command palette/search
-
-**Utility Libraries:**
-- date-fns for date formatting and manipulation
-- clsx and tailwind-merge for className management
-- class-variance-authority for component variant styling
-- nanoid for unique ID generation
-
-**Development Tools:**
-- Replit-specific plugins for development (cartographer, dev-banner, runtime-error-modal)
-- ESBuild for production server bundling
-- TypeScript for type checking
-- PostCSS with Autoprefixer for CSS processing
-
-**Validation:**
-- Zod for runtime type validation and schema parsing
-- drizzle-zod for generating Zod schemas from Drizzle tables
-- @hookform/resolvers for React Hook Form integration
-
-**Fonts:**
-- Inter (Google Fonts) for primary typography
-- System fonts as fallbacks
+- The app uses in-memory storage which resets on server restart
+- Budget utilization is calculated based on current month expenses
+- All monetary values use 2 decimal places
+- Dates use ISO format for consistency
